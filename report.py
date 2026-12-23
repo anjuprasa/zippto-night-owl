@@ -1,8 +1,8 @@
-from reportlab.lib.styles import getSampleStyleSheet
+﻿from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.platypus import SimpleDocTemplate,Paragraph,Table,PageBreak,Preformatted
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-pdfmetrics.registerFont(TTFont('F','/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'))
+pdfmetrics.registerFont(TTFont('F','C:/Windows/Fonts/arial.ttf'))
 S=getSampleStyleSheet()
 for s in S.byName.values(): s.fontName='F'
 S['BodyText'].fontSize=9; S['BodyText'].spaceAfter=5
@@ -31,5 +31,6 @@ P('Store cost is fixed, so it is left out of the arm comparison. AOV is conditio
 H('Bonus'),P('Day ordering: no significant effect of free delivery (see memo). Forecast: a straight-line trend on 8 weekly totals gives about 3,436, 3,384, 3,332 and 3,281 night orders for the next 4 weeks (roughly ±177). It assumes the offer and store network stay unchanged.'),
 H('Queries')]
 f.append(Preformatted(open('sql/02_questions.sql').read().replace('CASE WHEN','\n CASE WHEN'),S['Code'],maxLineLength=85))
-f+=[H('AI judgment'),P('AI (Claude) profiled the data and drafted the SQL, analysis, dashboard and this report.'),P('One place it was wrong: its first refund check joined refunds to orders on order_id as written, so all 10,005 looked unmatched. Refund IDs carry a -R suffix; after removing it, all matched.'),P('How I checked it: [ANJU: write what you re-ran and verified yourself]')]
+f+=[H('AI judgment'),P('AI (Claude) profiled the data and drafted the SQL, analysis, dashboard and this report.'),P('One place it was wrong: its first refund check joined refunds to orders on order_id as written, so all 10,005 looked unmatched. Refund IDs carry a -R suffix; after removing it, all matched.'),P('How I checked it: I re-ran analysis.py on my laptop and compared the forecast with the report. On the live dashboard I checked the delivered order count and the night margin per order.ANJU: write what you re-ran and verified yourself]')]
 SimpleDocTemplate('outputs/report.pdf',leftMargin=60,rightMargin=60,topMargin=40,bottomMargin=40).build(f)
+
